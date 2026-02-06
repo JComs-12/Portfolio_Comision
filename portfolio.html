@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>John Comision | Portfolio</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+    <!-- Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --black: #0b0b0f;
+        --blue: #2563eb;
+        --orange: #f59e0b;
+        --violet: #7c3aed;
+        --gray: #9ca3af;
+      }
+
+      body {
+        scroll-behavior: smooth;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        background: rgba(0, 0, 0, 0.95);
+      }
+
+      .nav-link {
+        color: #ddd !important;
+      }
+
+      .nav-link:hover {
+        color: var(--orange) !important;
+      }
+
+      /* HERO */
+      #home {
+        background: linear-gradient(135deg, var(--black), #111827);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+      }
+
+      .hero-img {
+        border-radius: 100%;
+        width: 400px;
+        height: 400px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        border: 3px solid rgba(124, 58, 237, 0.5);
+        transition:
+          transform 0.3s ease-in,
+          box-shadow 0.3s ease-in,
+          filter 0.3s ease-in;
+      }
+
+      .hero-img:hover {
+        transform: scale(1.1);
+        box-shadow:
+          0 30px 60px rgba(124, 58, 237, 0.4),
+          inset 0 0 30px rgba(124, 58, 237, 0.2);
+        filter: brightness(1.1);
+      }
+
+      .btn-accent {
+        background: linear-gradient(135deg, var(--orange), var(--violet));
+        border: none;
+        font-weight: bold;
+        color: #000;
+        transition: 0.3s;
+      }
+
+      .btn-accent:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(124, 58, 237, 0.5);
+      }
+
+      /* FEATURE BOX */
+      .feature-box {
+        background: #111827;
+        border-radius: 16px;
+        transition: 0.3s;
+      }
+
+      .feature-box:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+      }
+
+      /* ABOUT */
+      #about {
+        background: linear-gradient(180deg, #071026, #0b1220);
+        color: #e6eef8;
+      }
+
+      .stat-box {
+        background: #0f1724;
+        border-radius: 16px;
+        color: #e6eef8;
+      }
+
+      .btn-accent-light {
+        background: linear-gradient(135deg, #60a5fa, #7c3aed);
+        border: none;
+        color: #fff;
+      }
+
+      /* NAME ANIMATION */
+      .name-animate {
+        display: inline-block;
+        animation: float 3s ease-in-out infinite;
+        text-shadow: 0 6px 20px rgba(124, 58, 237, 0.25);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+          filter: drop-shadow(0 0 0 rgba(124, 58, 237, 0));
+        }
+        50% {
+          transform: translateY(-6px);
+          filter: drop-shadow(0 12px 24px rgba(124, 58, 237, 0.15));
+        }
+      }
+
+      /* CERTS */
+      .cert-card {
+        border-radius: 12px;
+        overflow: hidden;
+        background: #0b1220;
+        color: #e6eef8;
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .cert-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+      }
+
+      .cert-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(2, 6, 23, 0.6);
+      }
+
+      /* SKILLS */
+      .skill-card {
+        background: #111827;
+        border-radius: 18px;
+        transition: 0.3s;
+      }
+
+      .skill-card:hover {
+        transform: scale(1.1);
+        box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4);
+      }
+
+      /* PROJECTS */
+      .project-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 16px;
+      }
+
+      .project-card img {
+        transition: 0.4s ease;
+      }
+
+      .project-card:hover img {
+        transform: scale(1.1);
+      }
+
+      .project-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        opacity: 0;
+        transition: 0.4s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .project-card:hover .project-overlay {
+        opacity: 1;
+      }
+
+      footer {
+        background: #111827;
+      }
+
+      /* SOCIAL BUTTONS */
+      .social-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        margin: 0 8px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        font-size: 24px;
+      }
+
+      .social-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .social-btn.fb {
+        background: #1877f2;
+        color: white;
+      }
+
+      .social-btn.fb:hover {
+        background: #165ec7;
+      }
+
+      .social-btn.gmail {
+        background: #ea4335;
+        color: white;
+      }
+
+      .social-btn.gmail:hover {
+        background: #d33528;
+      }
+
+      .social-btn.github {
+        background: #333333;
+        color: white;
+      }
+
+      .social-btn.github:hover {
+        background: #1a1a1a;
+      }
+
+      .social-links {
+        margin-top: 20px;
+      }
+
+      /* HERO SOCIAL BUTTONS */
+      .hero-social-links {
+        margin-top: 25px;
+      }
+
+      .social-btn-dark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        margin: 0 10px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        font-size: 22px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        color: white;
+      }
+
+      .social-btn-dark:hover {
+        transform: translateY(-5px) scale(1.1);
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.4);
+        box-shadow: 0 10px 25px rgba(124, 58, 237, 0.3);
+      }
+
+      .social-btn-dark.fb {
+        color: #1877f2;
+      }
+
+      .social-btn-dark.fb:hover {
+        background: rgba(24, 119, 242, 0.15);
+        border-color: #1877f2;
+      }
+
+      .social-btn-dark.gmail {
+        color: #ea4335;
+      }
+
+      .social-btn-dark.gmail:hover {
+        background: rgba(234, 67, 53, 0.15);
+        border-color: #ea4335;
+      }
+
+      .social-btn-dark.github {
+        color: #ffffff;
+      }
+
+      .social-btn-dark.github:hover {
+        background: rgba(255, 255, 255, 0.25);
+        border-color: #ffffff;
+      }
+
+      /* ABOUT IMAGE HOVER */
+      .about-img {
+        border-radius: 16px;
+        width: 300px;
+        height: 300px;
+        object-fit: cover;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        transition: all 0.4s ease;
+      }
+
+      .about-img:hover {
+        transform: scale(1.08) translateY(-8px);
+        box-shadow: 0 30px 60px rgba(124, 58, 237, 0.3);
+      }
+
+      /* LEARN MORE BUTTON HOVER */
+      .btn-accent-light {
+        transition: all 0.3s ease;
+      }
+
+      .btn-accent-light:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(96, 165, 250, 0.4);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#">JohnBrand</a>
+        <button
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills">Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Projects</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO (GRID + IMAGE) -->
+    <section id="home">
+      <div class="container text-white">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <h1 class="display-4 fw-bold">
+              Hi, I'm
+              <span class="name-animate" style="text-decoration: underline"
+                >John</span
+              >
+            </h1>
+            <p class="lead text-secondary">
+              IT Student • Web Developer • UI-Focused Builder • Pogi
+            </p>
+            <p class="text-secondary">
+              I design and build clean, responsive websites that pair modern
+              layouts with intuitive user experiences. My goal isn’t just to
+              make things look good, but to create high-performing digital
+              spaces that convert visitors into customers and streamline the way
+              people interact with your brand.
+            </p>
+            <a href="#projects" class="btn btn-accent btn-lg mt-3"
+              >View My Work</a
+            >
+            <div class="hero-social-links">
+              <a
+                href="https://www.facebook.com/john.comision.2024"
+                class="social-btn-dark fb"
+                target="_blank"
+                title="Facebook"
+              >
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a
+                href="mailto:j.comision.560205@umindanao.edu.ph"
+                class="social-btn-dark gmail"
+                title="Gmail"
+              >
+                <i class="fab fa-google"></i>
+              </a>
+              <a
+                href="https://github.com/JComs-12"
+                class="social-btn-dark github"
+                target="_blank"
+                title="GitHub"
+              >
+                <i class="fab fa-github"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-6 text-center pt-5">
+            <img
+              src="igop3.jpg"
+              class="img-fluid hero-img img-fit"
+              style="object-fit: cover"
+            />
+          </div>
+        </div>
+
+        <!-- Removed feature cards - keep spacing -->
+        <div class="row mt-5" style="min-height: 64px"></div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-3">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6 text-center">
+            <img src="igop.jpg" class="img-fluid about-img" />
+          </div>
+
+          <div class="col-lg-6">
+            <h2 class="fw-bold" style="text-decoration: underline">About Me</h2>
+            <p class="text-white fs-5">
+              I'm an IT student passionate about front-end development. I enjoy
+              building layouts that balance aesthetics and usability while
+              continuously improving my technical skills.
+            </p>
+            <a
+              href="biography.html"
+              class="btn btn-accent-light btn-lg mt-3"
+              target="_blank"
+              >Learn More</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-5 bg-black text-white">
+      <div class="container text-center">
+        <h2 class="fw-bold mb-5">Skills</h2>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-2">
+            <div class="skill-card p-4">
+              <i class="bi bi-filetype-html fs-2 text-warning"></i>
+              <h6 class="mt-2">HTML</h6>
+            </div>
+          </div>
+          <div class="col-md-2">
+            <div class="skill-card p-4">
+              <i class="bi bi-filetype-css fs-2 text-primary"></i>
+              <h6 class="mt-2">CSS</h6>
+            </div>
+          </div>
+          <div class="col-md-2">
+            <div class="skill-card p-4">
+              <i class="bi bi-bootstrap fs-2 text-violet"></i>
+              <h6 class="mt-2">Bootstrap</h6>
+            </div>
+          </div>
+          <div class="col-md-2">
+            <div class="skill-card p-4">
+              <i class="bi bi-filetype-js fs-2 text-success"></i>
+              <h6 class="mt-2">JavaScript</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="py-5">
+      <div class="container text-center">
+        <h2 class="fw-bold mb-4">Certifications</h2>
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-4">
+            <div class="cert-card p-3 text-start">
+              <img src="PythonCert.jpg" alt="Certificate" />
+              <div class="p-3">
+                <h5 style="text-decoration: underline">Python Developer</h5>
+                <p class="mb-0 text-white">SoloLearn • 2025</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="cert-card p-3 text-start">
+              <img src="SQLcert.jpg" alt="Certificate" />
+              <div class="p-3">
+                <h5 style="text-decoration: underline">MySQL Introduction</h5>
+                <p class="mb-0 text-white">SoloLearn • 2025</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="cert-card p-3 text-start">
+              <img src="Certifika.jpg" alt="Certificate" />
+              <div class="p-3">
+                <h5 style="text-decoration: underline">Base PH Winner</h5>
+                <p class="mb-0 text-white">Base PH • 2025</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-5">
+      <div class="container text-center">
+        <h2 class="fw-bold mb-5">Projects</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="project-card">
+              <img src="https://picsum.photos/400/300" class="img-fluid" />
+              <div class="project-overlay">
+                <div>
+                  <h5>Project One</h5>
+                  <p>Responsive Website</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="project-card">
+              <img src="https://picsum.photos/401/300" class="img-fluid" />
+              <div class="project-overlay">
+                <div>
+                  <h5>Project Two</h5>
+                  <p>Bootstrap Layout</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="project-card">
+              <img src="https://picsum.photos/402/300" class="img-fluid" />
+              <div class="project-overlay">
+                <div>
+                  <h5>Project Three</h5>
+                  <p>Portfolio Design</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="bg-dark text-white py-5 text-center">
+      <h2 class="fw-bold">Contact Me</h2>
+      <p><i class="bi bi-envelope"></i> j.comision.560205@umindanao.edu.ph</p>
+      <p><i class="bi bi-phone"></i> +63 930 1861 230</p>
+      <div class="social-links">
+        <a
+          href="https://facebook.com"
+          class="social-btn fb"
+          target="_blank"
+          title="Facebook"
+        >
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a
+          href="mailto:j.comision.560205@umindanao.edu.ph"
+          class="social-btn gmail"
+          title="Gmail"
+        >
+          <i class="fab fa-google"></i>
+        </a>
+        <a
+          href="https://github.com"
+          class="social-btn github"
+          target="_blank"
+          title="GitHub"
+        >
+          <i class="fab fa-github"></i>
+        </a>
+      </div>
+    </section>
+
+    <footer class="text-white text-center py-3">© 2026 John Portfolio</footer>
+  </body>
+</html>
